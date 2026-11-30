@@ -13,6 +13,36 @@ namespace ITfoxtec.Identity.UnitTest
 {
     public class JwtHandlerTests
     {
+        [Theory]
+        [InlineData("other-issuer", "api", 0, typeof(MSTokens.SecurityTokenInvalidIssuerException))]
+        [InlineData("issuer", "other-api", 0, typeof(MSTokens.SecurityTokenInvalidAudienceException))]
+        [InlineData("issuer", "api", -120, typeof(MSTokens.SecurityTokenExpiredException))]
+        [InlineData("issuer", "api", 120, typeof(MSTokens.SecurityTokenNotYetValidException))]
+        public async Task ValidateTokenRejectsWrongIssuerAudienceOrLifetime(string issuer, string audience, int issuedAtOffsetMinutes, Type error)
+        {
+            using var certificate = await "CN=issuer".CreateSelfSignedCertificateAsync();
+            var token = JwtHandler.CreateToken(certificate, "issuer", new[] { "api" },
+                new[] { new Claim("sub", "user") }, issuedAt: DateTimeOffset.UtcNow.AddMinutes(issuedAtOffsetMinutes));
+            var encoded = await token.ToJwtString();
+
+            Assert.Throws(error, () => JwtHandler.ValidateToken(encoded, issuer, new[] { certificate }, audience));
+        }
+
+        [Fact]
+        public async Task ValidateTokenRequiresATrustedSigningKey()
+        {
+            using var signer = await "CN=signer".CreateSelfSignedCertificateAsync();
+            using var other = await "CN=other".CreateSelfSignedCertificateAsync();
+            var token = JwtHandler.CreateToken(signer, "issuer", new[] { "first-api", "second-api" },
+                new[] { new Claim("sub", "user") });
+            var encoded = await token.ToJwtString();
+
+            var (principal, _) = JwtHandler.ValidateToken(encoded, "issuer", new[] { signer }, "second-api");
+            Assert.Equal("user", principal.Identity.Name);
+            Assert.Throws<MSTokens.SecurityTokenSignatureKeyNotFoundException>(() =>
+                JwtHandler.ValidateToken(encoded, "issuer", new[] { other }, "second-api"));
+        }
+
         [Fact]
         public async Task MSKidTest()
         {

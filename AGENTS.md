@@ -9,6 +9,11 @@ Solution `ITfoxtec.Identity.sln` contains the core library in `src/ITfoxtec.Iden
 - `dotnet test ITfoxtec.Identity.sln -c Release --no-build` - run the unit tests after a release build.
 - `dotnet pack src/ITfoxtec.Identity.csproj -c Release` - create the NuGet package locally.
 
+## Test coverage
+- Aim for at least 75% line coverage of the `ITfoxtec.Identity` library in the Release build for the framework exercised by the unit tests. Exclude the test assembly from the measurement.
+- Prioritise token validation, authorisation decisions and protocol flows. Cover both expected results and rejection paths.
+- Measure with `dotnet test test/ITfoxtec.Identity.UnitTest/ITfoxtec.Identity.UnitTest.csproj -c Release --collect "Code Coverage;Format=Cobertura" --results-directory artifacts/test-coverage -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.IncludeTestAssembly=false`.
+
 ## Release / NuGet
 - Releases are published through `.github/workflows/release-nuget.yml` when a GitHub Release is published.
 - The GitHub release must target `main`; make sure `main` contains the release commit before publishing.

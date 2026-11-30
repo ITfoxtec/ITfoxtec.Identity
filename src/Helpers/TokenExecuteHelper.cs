@@ -49,6 +49,7 @@ namespace ITfoxtec.Identity.Helpers
 
             if (tokenRequest is TokenRequest tr)
             {
+                tr.GrantType = tr.GrantType ?? IdentityConstants.GrantTypes.ClientCredentials;
                 tr.ClientId = clientId;
             }
 
@@ -154,6 +155,7 @@ namespace ITfoxtec.Identity.Helpers
 
             if (tokenRequest is TokenRequest tr)
             {
+                tr.GrantType = tr.GrantType ?? IdentityConstants.GrantTypes.ClientCredentials;
                 tr.ClientId = clientId;
             }
 
