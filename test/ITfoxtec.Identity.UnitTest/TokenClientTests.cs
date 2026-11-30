@@ -16,8 +16,8 @@ namespace ITfoxtec.Identity.UnitTest
     {
         private const string DiscoveryUrl = "https://issuer.example/.well-known/openid-configuration";
         private const string TokenUrl = "https://issuer.example/token";
-        private const string Metadata = """{"token_endpoint":"https://issuer.example/token"}""";
-        private const string TokenJson = """{"access_token":"issued-token","token_type":"Bearer","expires_in":300}""";
+        private const string Metadata = @"{""token_endpoint"":""https://issuer.example/token""}";
+        private const string TokenJson = @"{""access_token"":""issued-token"",""token_type"":""Bearer"",""expires_in"":300}";
 
         [Theory]
         [InlineData("read write")]
@@ -85,7 +85,7 @@ namespace ITfoxtec.Identity.UnitTest
         public async Task TokenExchangeSendsSubjectAndClientCredentialsAndReturnsIssuedTokenType()
         {
             using var http = new TestHttpClientFactory();
-            http.EnqueueJson("""{"access_token":"exchanged","issued_token_type":"urn:ietf:params:oauth:token-type:access_token","token_type":"Bearer"}""");
+            http.EnqueueJson(@"{""access_token"":""exchanged"",""issued_token_type"":""urn:ietf:params:oauth:token-type:access_token"",""token_type"":""Bearer""}");
             var helper = new TokenExecuteHelper(http);
             var request = new TokenExchangeRequest
             {
@@ -128,7 +128,7 @@ namespace ITfoxtec.Identity.UnitTest
         public async Task EndpointErrorsPreserveTheHttpStatusAndOAuthError()
         {
             using var http = new TestHttpClientFactory();
-            http.EnqueueJson("""{"error":"invalid_client","error_description":"Unknown client"}""", HttpStatusCode.Unauthorized);
+            http.EnqueueJson(@"{""error"":""invalid_client"",""error_description"":""Unknown client""}", HttpStatusCode.Unauthorized);
             var helper = new TokenExecuteHelper(http);
             var request = new TokenRequest { GrantType = IdentityConstants.GrantTypes.ClientCredentials };
 

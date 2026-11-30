@@ -35,8 +35,8 @@ namespace ITfoxtec.Identity.UnitTest.Helpers
         public async Task MatchingTokensReturnTheSubjectAfterUserInfoAcceptsTheBearerToken()
         {
             using var http = new TestHttpClientFactory();
-            http.EnqueueJson("""{"userinfo_endpoint":"https://issuer.example/userinfo"}""");
-            http.EnqueueJson("""{"sub":"user"}""");
+            http.EnqueueJson(@"{""userinfo_endpoint"":""https://issuer.example/userinfo""}");
+            http.EnqueueJson(@"{""sub"":""user""}");
             using var discovery = new OidcDiscoveryHandler(http, DiscoveryUrl);
             var helper = new OidcHelper(http, discovery);
 
@@ -55,7 +55,7 @@ namespace ITfoxtec.Identity.UnitTest.Helpers
         public async Task RejectedBearerTokenRaisesUserInfoError()
         {
             using var http = new TestHttpClientFactory();
-            http.EnqueueJson("""{"userinfo_endpoint":"https://issuer.example/userinfo"}""");
+            http.EnqueueJson(@"{""userinfo_endpoint"":""https://issuer.example/userinfo""}");
             http.EnqueueJson("{}", HttpStatusCode.Unauthorized);
             using var discovery = new OidcDiscoveryHandler(http, DiscoveryUrl);
             var helper = new OidcHelper(http, discovery);

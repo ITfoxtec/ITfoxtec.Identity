@@ -4,13 +4,18 @@ on:
   release:
     types: [published]
 
-permissions:
-  contents: write
-  id-token: write
-
 jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+    permissions:
+      contents: read
+
   pack-and-publish:
     name: Pack and publish
+    needs: test
+    permissions:
+      contents: write
+      id-token: write
     runs-on: windows-latest
 
     env:
@@ -63,13 +68,10 @@ jobs:
           "Release version '$releaseVersion' matches the component version."
 
       - name: Restore
-        run: dotnet restore ITfoxtec.Identity.sln
+        run: dotnet restore ${{ env.PROJECT_PATH }}
 
       - name: Build
-        run: dotnet build ITfoxtec.Identity.sln --configuration Release --no-restore
-
-      - name: Test
-        run: dotnet test ITfoxtec.Identity.sln --configuration Release --no-build --verbosity normal
+        run: dotnet build ${{ env.PROJECT_PATH }} --configuration Release --no-restore
 
       - name: Pack
         shell: pwsh

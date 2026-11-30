@@ -14,9 +14,12 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{B80311BB-D49F-4952-B256-38F0EE5EF645}"
 	ProjectSection(SolutionItems) = preProject
 		.github\workflows\release-nuget.yml = .github\workflows\release-nuget.yml
+		.github\workflows\test.yml = .github\workflows\test.yml
 		LICENSE = LICENSE
 		README.md = README.md
 	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ITfoxtec.Identity.NetStandardTest", "test\ITfoxtec.Identity.NetStandardTest\ITfoxtec.Identity.NetStandardTest.csproj", "{8B67152C-A510-4565-853D-6CEED9D4E3AC}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -32,6 +35,10 @@ Global
 		{163DCB42-8DCC-4930-BB0C-C30B3BFEAEEB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{163DCB42-8DCC-4930-BB0C-C30B3BFEAEEB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{163DCB42-8DCC-4930-BB0C-C30B3BFEAEEB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8B67152C-A510-4565-853D-6CEED9D4E3AC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8B67152C-A510-4565-853D-6CEED9D4E3AC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8B67152C-A510-4565-853D-6CEED9D4E3AC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8B67152C-A510-4565-853D-6CEED9D4E3AC}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -39,6 +46,7 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{70C811AA-5034-4F5D-9A24-39326D1076FD} = {CFA46973-0C9F-4002-928E-1A5132D50A6D}
 		{163DCB42-8DCC-4930-BB0C-C30B3BFEAEEB} = {D6B63CEA-1175-408E-94B6-4F374097424B}
+		{8B67152C-A510-4565-853D-6CEED9D4E3AC} = {D6B63CEA-1175-408E-94B6-4F374097424B}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {F1521B9A-1F89-411B-8311-064B5F7F891F}

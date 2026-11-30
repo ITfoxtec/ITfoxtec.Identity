@@ -12,15 +12,15 @@ namespace ITfoxtec.Identity.UnitTest
     {
         private const string DiscoveryUrl = "https://issuer.example/.well-known/openid-configuration";
         private const string KeysUrl = "https://issuer.example/keys";
-        private const string Metadata = """{"issuer":"https://issuer.example","jwks_uri":"https://issuer.example/keys"}""";
+        private const string Metadata = @"{""issuer"":""https://issuer.example"",""jwks_uri"":""https://issuer.example/keys""}";
 
         [Fact]
         public async Task SigningKeysAreCachedAndExplicitRefreshPicksUpRotatedKey()
         {
             using var http = new TestHttpClientFactory();
             http.EnqueueJson(Metadata);
-            http.EnqueueJson("""{"keys":[{"kty":"RSA","kid":"first"}]}""");
-            http.EnqueueJson("""{"keys":[{"kty":"RSA","kid":"second"}]}""");
+            http.EnqueueJson(@"{""keys"":[{""kty"":""RSA"",""kid"":""first""}]}");
+            http.EnqueueJson(@"{""keys"":[{""kty"":""RSA"",""kid"":""second""}]}");
             using var discovery = new OidcDiscoveryHandler(http, DiscoveryUrl);
 
             var first = await discovery.GetOidcDiscoveryKeysAsync();
@@ -41,9 +41,9 @@ namespace ITfoxtec.Identity.UnitTest
         {
             using var http = new TestHttpClientFactory();
             http.EnqueueJson(Metadata);
-            http.EnqueueJson("""{"keys":[{"kid":"old"}]}""");
-            http.EnqueueJson("""{"jwks_uri":"https://issuer.example/new-keys"}""");
-            http.EnqueueJson("""{"keys":[{"kid":"new"}]}""");
+            http.EnqueueJson(@"{""keys"":[{""kid"":""old""}]}");
+            http.EnqueueJson(@"{""jwks_uri"":""https://issuer.example/new-keys""}");
+            http.EnqueueJson(@"{""keys"":[{""kid"":""new""}]}");
             var discovery = new OidcDiscoveryHandlerService(http, DiscoveryUrl);
 
             Assert.Equal("old", Assert.Single((await discovery.GetOidcDiscoveryKeysAsync(expiresIn: -1)).Keys).Kid);
@@ -60,7 +60,7 @@ namespace ITfoxtec.Identity.UnitTest
             if (failKeys) http.EnqueueJson(Metadata);
             http.EnqueueJson("{}", HttpStatusCode.ServiceUnavailable);
             if (!failKeys) http.EnqueueJson(Metadata);
-            http.EnqueueJson("""{"keys":[{"kid":"ready"}]}""");
+            http.EnqueueJson(@"{""keys"":[{""kid"":""ready""}]}");
             using var discovery = new OidcDiscoveryHandler(http, DiscoveryUrl);
 
             var error = await Assert.ThrowsAsync<Exception>(() => discovery.GetOidcDiscoveryKeysAsync());
