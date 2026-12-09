@@ -25,6 +25,8 @@ namespace ITfoxtec.Identity.UnitTest
 
         [Theory]
         [InlineData("profile accounts", "auditor", true)]
+        [InlineData("Accounts", "auditor", false)]
+        [InlineData("accounts", "Auditor", false)]
         [InlineData("accounts", "editor", false)]
         [InlineData("accounts", null, false)]
         [InlineData("profile", "auditor", false)]
