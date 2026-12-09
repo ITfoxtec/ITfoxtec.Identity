@@ -1,10 +1,7 @@
 ﻿using ITfoxtec.Identity.Discovery;
-using ITfoxtec.Identity.Tokens;
-using System;
 using System.Linq;
 using System.Net.Http;
 using System.Security;
-using System.Security.Claims;
 using System.Threading.Tasks;
 
 namespace ITfoxtec.Identity.Helpers
@@ -21,34 +18,6 @@ namespace ITfoxtec.Identity.Helpers
         {
             this.httpClientFactory = httpClientFactory;
             this.oidcDiscoveryHandler = oidcDiscoveryHandler;
-        }
-
-        public async Task<ClaimsPrincipal> ValidateOidcWithUserInfoEndpoint(string idToken, string accessToken, string nonce = null)
-        {
-            if (idToken.IsNullOrEmpty()) throw new ArgumentNullException(nameof(idToken));
-            if (accessToken.IsNullOrEmpty()) throw new ArgumentNullException(nameof(accessToken));
-
-            var idTokenPrincipal = JwtHandler.ReadTokenClaims(idToken);
-
-            var idTokenAtHash = idTokenPrincipal.Claims.Where(c => c.Type == JwtClaimTypes.AtHash).Select(c => c.Value).FirstOrDefault();
-            string algorithm = IdentityConstants.Algorithms.Asymmetric.RS256;
-            if (idTokenAtHash != await accessToken.LeftMostBase64urlEncodedHashAsync(algorithm))
-            {
-                throw new SecurityException("Access Token hash claim in ID token do not match the access token.");
-            }
-
-            if (!nonce.IsNullOrEmpty())
-            {
-                var idTokenNonce = idTokenPrincipal.Claims.Where(c => c.Type == JwtClaimTypes.Nonce).Select(c => c.Value).FirstOrDefault();
-                if (!nonce.Equals(idTokenNonce, StringComparison.Ordinal))
-                {
-                    throw new SecurityException("Nonce claim in ID token do not match the nonce value.");
-                }
-            }
-
-            await ValidateAccessTokenWithUserInfoEndpoint(accessToken);
-
-            return idTokenPrincipal;
         }
 
         public async Task ValidateAccessTokenWithUserInfoEndpoint(string accessToken)
