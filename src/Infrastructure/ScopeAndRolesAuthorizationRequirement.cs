@@ -43,7 +43,7 @@ namespace ITfoxtec.Identity.Infrastructure
                     var scopes = scopeClaimValue.ToSpaceList();
                     foreach (var scope in scopes)
                     {
-                        var scopeRoleItem = requirement.AllowedScopeRolesList.Where(sr => scope.Equals(sr.Scope, StringComparison.OrdinalIgnoreCase)).SingleOrDefault();
+                        var scopeRoleItem = requirement.AllowedScopeRolesList.Where(sr => scope.Equals(sr.Scope, StringComparison.Ordinal)).SingleOrDefault();
                         if (scopeRoleItem != null)
                         {
                             if (scopeRoleItem.Roles?.Any() != true)
@@ -53,7 +53,7 @@ namespace ITfoxtec.Identity.Infrastructure
                             }
                             else
                             {
-                                if (context.User.Claims.Where(c => string.Equals(c.Type, JwtClaimTypes.Role, StringComparison.OrdinalIgnoreCase) && scopeRoleItem.Roles.Any(r => r.Equals(c.Value, StringComparison.OrdinalIgnoreCase))).Any())
+                                if (context.User.Claims.Where(c => string.Equals(c.Type, JwtClaimTypes.Role, StringComparison.OrdinalIgnoreCase) && scopeRoleItem.Roles.Any(r => r.Equals(c.Value, StringComparison.Ordinal))).Any())
                                 {
                                     context.Succeed(requirement);
                                     break;

@@ -24,12 +24,15 @@
 The company name ITfoxtec has changed to FoxIDs but the components will keep the ITfoxtec name as part of the component name for now.</Description>
 		<PackageTags>OAuth 2.0 OpenID Connect OIDC</PackageTags>
 		<NeutralLanguage>en-US</NeutralLanguage>
-		<Version>2.20.1</Version>
+		<Version>2.21.0</Version>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
-		<PackageReleaseNotes>Added RS384 and RS512 support to the OpenID Connect half-hash calculation for access tokens and authorisation codes.</PackageReleaseNotes>
+		<PackageReleaseNotes>Removed OidcHelper.ValidateOidcWithUserInfoEndpoint. A successful UserInfo request establishes that the endpoint accepted the access token. Callers must validate the ID token separately. Use ValidateAccessTokenWithUserInfoEndpoint to check access token acceptance at UserInfo.
+RequireScopeAndRoles now uses case-sensitive comparisons for scope and role values. The casing in the policy must match the values issued in the token.
+Client credentials token requests now include grant_type=client_credentials even when scope is omitted. This applies to both client secrets and signed client assertions.
+LeftMostBase64urlEncodedHash and its asynchronous counterpart now also support PS256, PS384, PS512, ES256, ES384 and ES512, alongside RS256, RS384 and RS512.</PackageReleaseNotes>
 		<PackageIconUrl>https://www.foxids.com/favicon.ico</PackageIconUrl>
-		<AssemblyVersion>2.20.1</AssemblyVersion>
-		<FileVersion>2.20.1</FileVersion>
+		<AssemblyVersion>2.21.0</AssemblyVersion>
+		<FileVersion>2.21.0</FileVersion>
 		<PackageProjectUrl>https://github.com/ITfoxtec/ITfoxtec.Identity</PackageProjectUrl>
 		<RepositoryUrl>https://github.com/ITfoxtec/ITfoxtec.Identity</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>

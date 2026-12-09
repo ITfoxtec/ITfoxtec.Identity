@@ -1,0 +1,39 @@
+name: Test supported frameworks
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            6.0.x
+            7.0.x
+            8.0.x
+            9.0.x
+            10.0.x
+            11.0.x
+
+      - name: Test .NET 6–11 and .NET Standard 2.0 compatibility
+        run: dotnet test ITfoxtec.Identity.sln --configuration Release
+
+      - name: Measure .NET 11 line coverage
+        shell: pwsh
+        run: |
+          dotnet test test/ITfoxtec.Identity.UnitTest/ITfoxtec.Identity.UnitTest.csproj -c Release -f net11.0-windows --no-build --collect "Code Coverage;Format=Cobertura" --results-directory artifacts/test-coverage/net11 -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.IncludeTestAssembly=false
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $report = Get-ChildItem artifacts/test-coverage/net11 -Recurse -Filter *.cobertura.xml
+          [xml]$coverage = Get-Content -LiteralPath $report.FullName -Raw
+          $library = $coverage.SelectSingleNode('/coverage/packages/package[@name="ITfoxtec.Identity"]')
+          $rate = [double]::Parse($library.GetAttribute('line-rate'), [cultureinfo]::InvariantCulture)
+          "ITfoxtec.Identity reached $($rate.ToString('P1')) line coverage on .NET 11 (target 75%)." >> $env:GITHUB_STEP_SUMMARY

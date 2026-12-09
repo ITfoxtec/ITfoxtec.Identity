@@ -1,7 +1,6 @@
 ﻿using Microsoft.IdentityModel.Tokens;
 using System;
-using System.Collections.Generic;
-using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using Xunit;
@@ -63,6 +62,56 @@ namespace ITfoxtec.Identity.UnitTest
         #endregion
 
         #region EllipticCurveKey
+        [Theory]
+        [InlineData("P-256", "nistP256")]
+        [InlineData("P-384", "nistP384")]
+        [InlineData("P-521", "nistP521")]
+        public void EcKeyConversionPreservesSigningAndPublicVerification(string jwkCurve, string curveName)
+        {
+            using var original = ECDsa.Create(ECCurve.CreateFromFriendlyName(curveName));
+            var parameters = original.ExportParameters(true);
+            var jwk = new JsonWebKey
+            {
+                Kty = "EC", Crv = jwkCurve, Kid = "signing-key",
+                X = Base64UrlEncoder.Encode(parameters.Q.X), Y = Base64UrlEncoder.Encode(parameters.Q.Y),
+                D = Base64UrlEncoder.Encode(parameters.D)
+            };
+            var data = Encoding.UTF8.GetBytes("message");
+
+            var privateKey = jwk.ToFTJsonWebKey(includePrivateKey: true);
+            using var signer = privateKey.ToEcdsa(includePrivateParameters: true);
+            var signature = signer.SignData(data, HashAlgorithmName.SHA256);
+            Assert.True(original.VerifyData(data, signature, HashAlgorithmName.SHA256));
+
+            var publicKey = privateKey.ToMSJsonWebKey();
+            Assert.Null(publicKey.D);
+            Assert.False(jwk.ToFTJsonWebKey().HasPrivateKey());
+            var securityKey = Assert.IsType<ECDsaSecurityKey>(publicKey.ToSecurityKey());
+            using var verifier = securityKey.ECDsa;
+            Assert.Equal(jwk.Kid, securityKey.KeyId);
+            Assert.True(verifier.VerifyData(data, signature, HashAlgorithmName.SHA256));
+        }
+
+        [Fact]
+        public async Task PublicRsaKeyRetainsTheCertificateAndOmitsAllPrivateParameters()
+        {
+            using var certificate = await "CN=signer".CreateSelfSignedCertificateAsync();
+            var privateKey = certificate.ToMSJsonWebKey(includePrivateKey: true);
+            var publicKey = privateKey.GetPublicKey();
+            using var publicCertificate = publicKey.ToX509Certificate();
+            Assert.Equal(certificate.RawData, publicCertificate.RawData);
+            Assert.False(publicCertificate.HasPrivateKey);
+            Assert.Equal(privateKey.Kid, publicKey.Kid);
+            Assert.Equal(privateKey.X5tS256, publicKey.X5tS256);
+            Assert.All(new[] { publicKey.D, publicKey.P, publicKey.Q, publicKey.DP, publicKey.DQ, publicKey.QI }, Assert.Null);
+
+            var data = Encoding.UTF8.GetBytes("message");
+            using var signer = privateKey.ToFTJsonWebKey(includePrivateKey: true).ToRsa(includePrivateParameters: true);
+            using var verifier = publicKey.ToRsa();
+            var signature = signer.SignData(data, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
+            Assert.True(verifier.VerifyData(data, signature, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1));
+        }
+
         private static string ecKey =
 @"{
     ""kty"": ""EC"",
