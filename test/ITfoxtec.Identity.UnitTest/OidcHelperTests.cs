@@ -51,8 +51,14 @@ namespace ITfoxtec.Identity.UnitTest.Helpers
 
         [Theory]
         [InlineData("RS256", "oFYf1knNtrqnhAVfBRuteQ")]
+        [InlineData("PS256", "oFYf1knNtrqnhAVfBRuteQ")]
+        [InlineData("ES256", "oFYf1knNtrqnhAVfBRuteQ")]
         [InlineData("RS384", "SeGOaEgS6QNKbB7vkLM3y8nujeY4Ple3")]
+        [InlineData("PS384", "SeGOaEgS6QNKbB7vkLM3y8nujeY4Ple3")]
+        [InlineData("ES384", "SeGOaEgS6QNKbB7vkLM3y8nujeY4Ple3")]
         [InlineData("RS512", "kyd4-h3ZoV2sH212kLKbcOnCBajStKQ38Ae_bfT-PFI")]
+        [InlineData("PS512", "kyd4-h3ZoV2sH212kLKbcOnCBajStKQ38Ae_bfT-PFI")]
+        [InlineData("ES512", "kyd4-h3ZoV2sH212kLKbcOnCBajStKQ38Ae_bfT-PFI")]
         public async Task LeftMostBase64urlEncodedHash_UsesLeftHalfOfSigningAlgorithmDigest(string algorithm, string expected)
         {
             Assert.Equal(expected, "access".LeftMostBase64urlEncodedHash(algorithm));

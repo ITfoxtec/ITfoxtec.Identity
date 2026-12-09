@@ -201,7 +201,7 @@ namespace ITfoxtec.Identity
 
         /// <summary>
         /// Compute a base64url encoded left-most half of the hash of the octets of the ASCII representation of a value. 
-        /// Supports the RS256, RS384 and RS512 signing algorithms.
+        /// Supports RS256, PS256, ES256, RS384, PS384, ES384, RS512, PS512 and ES512.
         /// </summary>
         public static string LeftMostBase64urlEncodedHash(this string value, string algorithm)
         {
@@ -210,16 +210,22 @@ namespace ITfoxtec.Identity
             switch (algorithm)
             {
                 case IdentityConstants.Algorithms.Asymmetric.RS256:
+                case IdentityConstants.Algorithms.Asymmetric.PS256:
+                case IdentityConstants.Algorithms.Asymmetric.ES256:
                     sha = SHA256.Create();
                     break;
                 case IdentityConstants.Algorithms.Asymmetric.RS384:
+                case IdentityConstants.Algorithms.Asymmetric.PS384:
+                case IdentityConstants.Algorithms.Asymmetric.ES384:
                     sha = SHA384.Create();
                     break;
                 case IdentityConstants.Algorithms.Asymmetric.RS512:
+                case IdentityConstants.Algorithms.Asymmetric.PS512:
+                case IdentityConstants.Algorithms.Asymmetric.ES512:
                     sha = SHA512.Create();
                     break;
                 default:
-                    throw new NotSupportedException($"Algorithm {algorithm} not supported. Supports RS256, RS384 and RS512.");
+                    throw new NotSupportedException($"Algorithm {algorithm} not supported. Supports RS256, PS256, ES256, RS384, PS384, ES384, RS512, PS512 and ES512.");
             }
 
             using (sha)
@@ -231,7 +237,7 @@ namespace ITfoxtec.Identity
 
         /// <summary>
         /// Compute a base64url encoded left-most half of the hash of the octets of the ASCII representation of a value.
-        /// Supports the RS256, RS384 and RS512 signing algorithms.
+        /// Supports RS256, PS256, ES256, RS384, PS384, ES384, RS512, PS512 and ES512.
         /// </summary>
         public static Task<string> LeftMostBase64urlEncodedHashAsync(this string value, string algorithm)
         {
