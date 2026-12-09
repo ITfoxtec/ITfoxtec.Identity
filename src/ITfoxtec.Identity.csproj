@@ -26,8 +26,10 @@ The company name ITfoxtec has changed to FoxIDs but the components will keep the
 		<NeutralLanguage>en-US</NeutralLanguage>
 		<Version>2.21.0</Version>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
-		<PackageReleaseNotes>Fixed an issue where client credentials token requests omitted grant_type=client_credentials when no scope was specified. The fix applies to both client secrets and signed client assertions.
-RequireScopeAndRoles now uses case-sensitive comparisons for scope and role values. The casing in the policy must match the values issued in the token.</PackageReleaseNotes>
+		<PackageReleaseNotes>Removed OidcHelper.ValidateOidcWithUserInfoEndpoint. A successful UserInfo request establishes that the endpoint accepted the access token. Callers must validate the ID token separately. Use ValidateAccessTokenWithUserInfoEndpoint to check access token acceptance at UserInfo.
+RequireScopeAndRoles now uses case-sensitive comparisons for scope and role values. The casing in the policy must match the values issued in the token.
+Client credentials token requests now include grant_type=client_credentials even when scope is omitted. This applies to both client secrets and signed client assertions.
+LeftMostBase64urlEncodedHash and its asynchronous counterpart now also support PS256, PS384, PS512, ES256, ES384 and ES512, alongside RS256, RS384 and RS512.</PackageReleaseNotes>
 		<PackageIconUrl>https://www.foxids.com/favicon.ico</PackageIconUrl>
 		<AssemblyVersion>2.21.0</AssemblyVersion>
 		<FileVersion>2.21.0</FileVersion>
