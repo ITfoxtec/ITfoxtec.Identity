@@ -3,13 +3,13 @@
   <PropertyGroup>
     <TargetFrameworks>net11.0-windows;net10.0-windows;net9.0-windows;net8.0-windows;net7.0-windows;net6.0-windows</TargetFrameworks>
     <IsPackable>false</IsPackable>
-    <TestSdkVersion>18.12.0</TestSdkVersion>
-    <XunitRunnerVersion>4.0.1</XunitRunnerVersion>
+    <TestSdkVersion>18.13.0</TestSdkVersion>
+    <XunitRunnerVersion>4.0.2</XunitRunnerVersion>
   </PropertyGroup>
 
   <!-- The newer test host and adapter require .NET 8 or later. -->
   <PropertyGroup Condition="'$(TargetFramework)' == 'net6.0-windows' Or '$(TargetFramework)' == 'net7.0-windows'">
-    <TestSdkVersion>17.12.0</TestSdkVersion>
+    <TestSdkVersion>17.13.0</TestSdkVersion>
     <XunitRunnerVersion>2.8.2</XunitRunnerVersion>
   </PropertyGroup>
 

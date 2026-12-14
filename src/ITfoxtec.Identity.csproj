@@ -24,12 +24,12 @@
 The company name ITfoxtec has changed to FoxIDs but the components will keep the ITfoxtec name as part of the component name for now.</Description>
 		<PackageTags>OAuth 2.0 OpenID Connect OIDC</PackageTags>
 		<NeutralLanguage>en-US</NeutralLanguage>
-		<Version>2.22.0</Version>
+		<Version>2.22.1</Version>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
-		<PackageReleaseNotes>JwtHandler.CreateToken now uses ClaimValueTypes.Double for auth_time, including whole seconds. The JWT encodes the value as a JSON number and preserves fractional seconds.</PackageReleaseNotes>
+		<PackageReleaseNotes>Updated System.IdentityModel.Tokens.Jwt to 8.25.0 and Microsoft.Bcl.Cryptography to 10.0.16 for .NET 8 to 11. Updated Microsoft.Extensions.Http and ASP.NET Core packages for .NET 10 and 11, and Microsoft.AspNetCore.WebUtilities to 2.3.15 for .NET 6, .NET 7 and .NET Standard 2.0.</PackageReleaseNotes>
 		<PackageIconUrl>https://www.foxids.com/favicon.ico</PackageIconUrl>
-		<AssemblyVersion>2.22.0</AssemblyVersion>
-		<FileVersion>2.22.0</FileVersion>
+		<AssemblyVersion>2.22.1</AssemblyVersion>
+		<FileVersion>2.22.1</FileVersion>
 		<PackageProjectUrl>https://github.com/ITfoxtec/ITfoxtec.Identity</PackageProjectUrl>
 		<RepositoryUrl>https://github.com/ITfoxtec/ITfoxtec.Identity</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
@@ -42,11 +42,12 @@ The company name ITfoxtec has changed to FoxIDs but the components will keep the
 	</ItemGroup>
 
 	<ItemGroup Condition=" '$(TargetFramework)' == 'net11.0'">
-		<PackageReference Include="Microsoft.Extensions.Http" Version="11.0.0" />
-		<PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="11.0.0" />
-		<PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Http" Version="11.0.1" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="11.0.1" />
+		<PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
+		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
 	</ItemGroup>
 	<PropertyGroup Condition=" '$(TargetFramework)' == 'net11.0'">
 		<DefineConstants>NET110;NET</DefineConstants>
@@ -62,11 +63,12 @@ The company name ITfoxtec has changed to FoxIDs but the components will keep the
 	</PropertyGroup>
 
 	<ItemGroup Condition=" '$(TargetFramework)' == 'net10.0'">
-		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.15" />
-		<PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="10.0.15" />
-		<PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="10.0.15" />
+		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.16" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="10.0.16" />
+		<PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="10.0.16" />
+		<PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
+		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
 	</ItemGroup>
 	<PropertyGroup Condition=" '$(TargetFramework)' == 'net10.0'">
 		<DefineConstants>NET100;NET</DefineConstants>
@@ -85,8 +87,9 @@ The company name ITfoxtec has changed to FoxIDs but the components will keep the
 		<PackageReference Include="Microsoft.Extensions.Http" Version="9.0.23" />
 		<PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="9.0.23" />
 		<PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="9.0.23" />
+		<PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
+		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
 	</ItemGroup>
 	<PropertyGroup Condition=" '$(TargetFramework)' == 'net9.0'">
 		<DefineConstants>NET90;NET</DefineConstants>
@@ -105,8 +108,9 @@ The company name ITfoxtec has changed to FoxIDs but the components will keep the
 		<PackageReference Include="Microsoft.Extensions.Http" Version="8.0.1" />
 		<PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="8.0.34" />
 		<PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="8.0.34" />
+		<PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
+		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
 	</ItemGroup>
 	<PropertyGroup Condition=" '$(TargetFramework)' == 'net8.0'">
 		<DefineConstants>NET80;NET</DefineConstants>
@@ -124,7 +128,7 @@ The company name ITfoxtec has changed to FoxIDs but the components will keep the
 	<ItemGroup Condition=" '$(TargetFramework)' == 'net7.0'">
 		<PackageReference Include="Microsoft.Extensions.Http" Version="7.0.0" />
 		<PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="7.0.20" />
-		<PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="2.3.14" />
+		<PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="2.3.15" />
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
 		<!-- IdentityModel 8.19+ requires cryptography packages that do not support .NET 6/7. -->
 		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.18.0" />
@@ -145,7 +149,7 @@ The company name ITfoxtec has changed to FoxIDs but the components will keep the
 	<ItemGroup Condition=" '$(TargetFramework)' == 'net6.0'">
 		<PackageReference Include="Microsoft.Extensions.Http" Version="6.0.1" />
 		<PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="6.0.36" />
-		<PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="2.3.14" />
+		<PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="2.3.15" />
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
 		<!-- IdentityModel 8.19+ requires cryptography packages that do not support .NET 6/7. -->
 		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.18.0" />
@@ -166,7 +170,7 @@ The company name ITfoxtec has changed to FoxIDs but the components will keep the
 	<ItemGroup Condition=" '$(TargetFramework)' == 'netstandard2.0'">
 		<PackageReference Include="Microsoft.Extensions.Http" Version="3.1.32" />
 		<PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="3.1.32" />
-		<PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="2.3.14" />
+		<PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="2.3.15" />
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
 		<!-- Keep the legacy dependency set for consumers using older runtimes. -->
 		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.18.0" />
