@@ -104,18 +104,18 @@ namespace ITfoxtec.Identity.Tokens
 
         private static Claim NormalizeClaim(Claim claim)
         {
-            if (claim.Type == JwtClaimTypes.AuthTime && claim.ValueType != ClaimValueTypes.Integer64)
+            if (claim.Type != JwtClaimTypes.AuthTime || claim.ValueType == ClaimValueTypes.Double)
             {
-                var normalizedClaimLong = new Claim(claim.Type, claim.Value, ClaimValueTypes.Integer64, claim.Issuer, claim.OriginalIssuer, claim.Subject);
-                foreach (var property in claim.Properties)
-                {
-                    normalizedClaimLong.Properties[property.Key] = property.Value;
-                }
-
-                return normalizedClaimLong;
+                return claim;
             }
 
-            return claim;
+            var normalizedClaim = new Claim(claim.Type, claim.Value, ClaimValueTypes.Double, claim.Issuer, claim.OriginalIssuer, claim.Subject);
+            foreach (var property in claim.Properties)
+            {
+                normalizedClaim.Properties[property.Key] = property.Value;
+            }
+
+            return normalizedClaim;
         }
 
         /// <summary>
