@@ -86,24 +86,34 @@ namespace ITfoxtec.Identity.UnitTest
             Assert.NotNull(tokenString);
         }
 
-        [Fact]
-        public async Task CreateTokenIssuesAuthTimeAsInteger64Test()
+        [Theory]
+        [InlineData("1730000000", ClaimValueTypes.String, 1730000000d)]
+        [InlineData("1730000000", ClaimValueTypes.Integer32, 1730000000d)]
+        [InlineData("1730000000", ClaimValueTypes.Integer64, 1730000000d)]
+        [InlineData("1730000000", ClaimValueTypes.Double, 1730000000d)]
+        [InlineData("1730000000.5", ClaimValueTypes.Double, 1730000000.5)]
+        [InlineData("1730000000.5", ClaimValueTypes.String, 1730000000.5)]
+        [InlineData("1730000000.5", ClaimValueTypes.Integer64, 1730000000.5)]
+        [InlineData("1.7300000005e9", ClaimValueTypes.String, 1730000000.5)]
+        public async Task CreateTokenUsesDoubleForAuthTime(string authTime, string valueType, double expected)
         {
-            var testCertificate = await "CN=test1, O=Test".CreateSelfSignedCertificateAsync();
-            var testKey = await testCertificate.ToFTJsonWebKeyAsync(true);
-
-            var authTime = DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString();
-            var token = JwtHandler.CreateToken(testKey, "test-issuer", new[] { "test-aud" }, new[]
+            using var certificate = await "CN=issuer".CreateSelfSignedCertificateAsync();
+            var token = JwtHandler.CreateToken(certificate, "issuer", new[] { "client" }, new[]
             {
-                new Claim(JwtClaimTypes.Subject, "test-user"),
-                new Claim(JwtClaimTypes.AuthTime, authTime)
+                new Claim(JwtClaimTypes.Subject, "user"),
+                new Claim(JwtClaimTypes.AuthTime, authTime, valueType)
             });
 
-            var authTimeClaim = token.Claims.Single(c => c.Type == JwtClaimTypes.AuthTime);
+            Assert.Equal(ClaimValueTypes.Double, token.Claims.Single(c => c.Type == JwtClaimTypes.AuthTime).ValueType);
+            Assert.Equal(expected, Assert.IsType<double>(token.Payload[JwtClaimTypes.AuthTime]));
 
-            Assert.Equal(ClaimValueTypes.Integer64, authTimeClaim.ValueType);
-            Assert.IsType<long>(token.Payload[JwtClaimTypes.AuthTime]);
-            Assert.Equal(long.Parse(authTime), token.Payload[JwtClaimTypes.AuthTime]);
+            var encoded = await token.ToJwtString();
+            var (principal, _) = JwtHandler.ValidateToken(encoded, "issuer", new[] { certificate }, "client");
+            var payload = JObject.Parse(MSTokens.Base64UrlEncoder.Decode(JwtHandler.ReadToken(encoded).RawPayload));
+            var issued = payload[JwtClaimTypes.AuthTime];
+            Assert.Equal(expected == Math.Truncate(expected) ? JTokenType.Integer : JTokenType.Float, issued.Type);
+            Assert.Equal(expected, issued.Value<double>());
+            Assert.Equal(expected, double.Parse(principal.FindFirst(JwtClaimTypes.AuthTime).Value, System.Globalization.CultureInfo.InvariantCulture));
         }
 
         [Fact]
